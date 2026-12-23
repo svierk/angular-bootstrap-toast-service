@@ -3,12 +3,12 @@ const eslint = require('@eslint/js');
 const tseslint = require('typescript-eslint');
 const angular = require('angular-eslint');
 const rxjs = require('eslint-plugin-rxjs-x').default;
-const jasmine = require('eslint-plugin-jasmine');
+const vitest = require('@vitest/eslint-plugin');
 const prettier = require('eslint-plugin-prettier/recommended');
 
 module.exports = tseslint.config(
   {
-    ignores: ['.angular/', 'coverage/', 'dist/', 'src/polyfills.ts'],
+    ignores: ['.angular/', 'coverage/', 'dist/'],
   },
   {
     files: ['**/*.ts'],
@@ -65,9 +65,9 @@ module.exports = tseslint.config(
   },
   {
     files: ['**/*.spec.ts'],
-    plugins: { jasmine },
+    plugins: { vitest },
     rules: {
-      ...jasmine.configs.recommended.rules,
+      ...vitest.configs.recommended.rules,
       '@typescript-eslint/unbound-method': 'off',
       '@typescript-eslint/no-explicit-any': 'off',
       '@typescript-eslint/no-empty-function': 'off',

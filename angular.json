@@ -28,7 +28,7 @@
               "base": "dist/angular-bootstrap-toast-service"
             },
             "index": "src/index.html",
-            "polyfills": ["src/polyfills.ts"],
+            "polyfills": ["zone.js"],
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "assets": ["src/favicon.ico", "src/assets", "src/robots.txt"],
@@ -94,16 +94,10 @@
           }
         },
         "test": {
-          "builder": "@angular/build:karma",
+          "builder": "@angular/build:unit-test",
           "options": {
-            "main": "src/test.ts",
-            "polyfills": ["src/polyfills.ts"],
-            "tsConfig": "tsconfig.spec.json",
-            "karmaConfig": "karma.conf.js",
-            "inlineStyleLanguage": "scss",
-            "assets": ["src/favicon.ico", "src/assets", "src/robots.txt"],
-            "styles": ["src/styles.scss"],
-            "scripts": []
+            "coverageReporters": ["text-summary", "lcovonly", "cobertura"],
+            "coverageExclude": ["src/**/*.spec.ts"]
           }
         },
         "lint": {

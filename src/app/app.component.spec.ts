@@ -43,7 +43,7 @@ describe('AppComponent', () => {
 
   it('should show success toast on success button click', () => {
     // given
-    spyOn(app, 'showToast').and.callThrough();
+    vi.spyOn(app, 'showToast');
     const button = debugElement.nativeElement.querySelector('button[class~="success"]');
 
     // when
@@ -56,7 +56,7 @@ describe('AppComponent', () => {
 
   it('should show info toast on info button click', () => {
     // given
-    spyOn(app, 'showToast').and.callThrough();
+    vi.spyOn(app, 'showToast');
     const button = debugElement.nativeElement.querySelector('button[class~="info"]');
 
     // when
@@ -69,7 +69,7 @@ describe('AppComponent', () => {
 
   it('should show warning toast on warning button click', () => {
     // given
-    spyOn(app, 'showToast').and.callThrough();
+    vi.spyOn(app, 'showToast');
     const button = debugElement.nativeElement.querySelector('button[class~="warning"]');
 
     // when
@@ -82,7 +82,7 @@ describe('AppComponent', () => {
 
   it('should show error toast on error button click', () => {
     // given
-    spyOn(app, 'showToast').and.callThrough();
+    vi.spyOn(app, 'showToast');
     const button = debugElement.nativeElement.querySelector('button[class~="error"]');
 
     // when

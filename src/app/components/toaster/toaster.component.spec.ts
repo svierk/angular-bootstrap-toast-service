@@ -15,13 +15,13 @@ describe('ToasterComponent', () => {
     toastEventsSubject = new Subject<ToastEvent>();
 
     // create toast service mock
-    const toastServiceSpy = jasmine.createSpyObj('ToastService', [], {
+    const toastServiceMock: Partial<ToastService> = {
       toastEvents: toastEventsSubject.asObservable(),
-    });
+    };
 
     await TestBed.configureTestingModule({
       imports: [ToasterComponent],
-      providers: [{ provide: ToastService, useValue: toastServiceSpy }],
+      providers: [{ provide: ToastService, useValue: toastServiceMock }],
     }).compileComponents();
   });
 
