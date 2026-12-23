@@ -10,10 +10,9 @@
     },
     {
       "name": "ng test",
-      "type": "chrome",
+      "type": "node-terminal",
       "request": "launch",
-      "preLaunchTask": "npm: test",
-      "url": "http://localhost:9876/debug.html"
+      "command": "npm test"
     }
   ]
 }

@@ -28,7 +28,7 @@ describe('ToastComponent', () => {
 
     // when
     fixture.detectChanges();
-    spyOn(component.toast, 'dispose');
+    vi.spyOn(component.toast, 'dispose').mockReturnValue(undefined);
 
     // then
     expect(component).toBeTruthy();
@@ -40,12 +40,12 @@ describe('ToastComponent', () => {
     component.type = EventTypes.Info;
     component.title = 'infp';
     component.message = 'info';
-    spyOn(component.disposeEvent, 'emit');
+    vi.spyOn(component.disposeEvent, 'emit').mockReturnValue(undefined);
     const button = debugElement.nativeElement.querySelector('button[class="btn-close"]');
 
     // when
     fixture.detectChanges();
-    spyOn(component.toast, 'dispose');
+    vi.spyOn(component.toast, 'dispose').mockReturnValue(undefined);
     button.click();
     fixture.detectChanges();
 
@@ -54,12 +54,12 @@ describe('ToastComponent', () => {
     expect(component.toast.dispose).toHaveBeenCalledTimes(1);
   });
 
-  it('should subscribe to hidden.bs.toast event and call hide()', (done) => {
+  it('should subscribe to hidden.bs.toast event and call hide()', () => {
     // given
     component.type = EventTypes.Info;
     const element = document.createElement('div');
     component.toastEl = new ElementRef(element);
-    spyOn(component, 'hide');
+    vi.spyOn(component, 'hide').mockReturnValue(undefined);
 
     // when
     component.show();
@@ -67,9 +67,6 @@ describe('ToastComponent', () => {
     element.dispatchEvent(event);
 
     // then
-    setTimeout(() => {
-      expect(component.hide).toHaveBeenCalledTimes(1);
-      done();
-    }, 100);
+    expect(component.hide).toHaveBeenCalledTimes(1);
   });
 });

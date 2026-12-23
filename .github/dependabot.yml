@@ -19,7 +19,7 @@
 
 version: 2
 updates:
-  # Application and tooling dependencies (Angular, Karma/Jasmine, ESLint, ...).
+  # Application and tooling dependencies (Angular, Vitest, ESLint, ...).
   - package-ecosystem: 'npm'
     directory: '/' # location of package.json / package-lock.json
     schedule:

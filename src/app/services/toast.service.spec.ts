@@ -1,72 +1,47 @@
 import { TestBed } from '@angular/core/testing';
 import { EventTypes } from '../models/event-types';
+import { ToastEvent } from '../models/toast-event';
 import { ToastService } from './toast.service';
 
 describe('ToastService', () => {
   let service: ToastService;
+  let events: ToastEvent[];
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
     service = TestBed.inject(ToastService);
+    events = [];
+    service.toastEvents.subscribe((event) => events.push(event));
   });
 
-  it('should fire success toast event', (done) => {
-    // given
-    const title = 'some title for success toast';
-    const message = 'some message for success toast';
-
-    service.toastEvents.subscribe((event) => {
-      // then
-      expect(event).toEqual({ type: EventTypes.Success, title, message });
-      done();
-    });
-
+  it('should fire a success toast event', () => {
     // when
-    service.showSuccessToast(title, message);
+    service.showSuccessToast('title', 'message');
+
+    // then
+    expect(events).toEqual([{ type: EventTypes.Success, title: 'title', message: 'message' }]);
   });
 
-  it('should fire info toast event', (done) => {
-    // given
-    const title = 'some title for info toast';
-    const message = 'some message for info toast';
-
-    service.toastEvents.subscribe((event) => {
-      // then
-      expect(event).toEqual({ type: EventTypes.Info, title, message });
-      done();
-    });
-
+  it('should fire an info toast event', () => {
     // when
-    service.showInfoToast(title, message);
+    service.showInfoToast('title', 'message');
+
+    // then
+    expect(events).toEqual([{ type: EventTypes.Info, title: 'title', message: 'message' }]);
   });
 
-  it('should fire warning toast event', (done) => {
-    // given
-    const title = 'some title for warning toast';
-    const message = 'some message for warning toast';
-
-    service.toastEvents.subscribe((event) => {
-      // then
-      expect(event).toEqual({ type: EventTypes.Warning, title, message });
-      done();
-    });
-
+  it('should fire a warning toast event', () => {
     // when
-    service.showWarningToast(title, message);
+    service.showWarningToast('title', 'message');
+
+    // then
+    expect(events).toEqual([{ type: EventTypes.Warning, title: 'title', message: 'message' }]);
   });
 
-  it('should fire error toast event', (done) => {
-    // given
-    const title = 'some title for error toast';
-    const message = 'some message for error toast';
-
-    service.toastEvents.subscribe((event) => {
-      // then
-      expect(event).toEqual({ type: EventTypes.Error, title, message });
-      done();
-    });
-
+  it('should fire an error toast event', () => {
     // when
-    service.showErrorToast(title, message);
+    service.showErrorToast('title', 'message');
+
+    // then
+    expect(events).toEqual([{ type: EventTypes.Error, title: 'title', message: 'message' }]);
   });
 });
